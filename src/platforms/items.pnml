@@ -1,7 +1,7 @@
 item(FEAT_STATIONS, jps_platform_s_empty_a,100){}
 item(FEAT_STATIONS, jps_platform_s_empty_b,101){}
-item(FEAT_STATIONS, jps_platform_s_flowers_a,102){}
-item(FEAT_STATIONS, jps_platform_s_flowers_b,103){}
+item(FEAT_STATIONS, jps_platform_s_plants_a,102){}
+item(FEAT_STATIONS, jps_platform_s_plants_b,103){}
 
 item(FEAT_STATIONS, jps_platform_s_lights_a,104){}
 item(FEAT_STATIONS, jps_platform_s_lights_b,105){}
@@ -21,12 +21,12 @@ item(FEAT_STATIONS, jps_platform_s_roof_old_a,130){}
 item(FEAT_STATIONS, jps_platform_s_roof_old_b,131){}
 item(FEAT_STATIONS, jps_platform_s_roof_metal_a,132){}
 item(FEAT_STATIONS, jps_platform_s_roof_metal_b,133){}
-// item(FEAT_STATIONS, jps_platform_s_roof_metal_stairs_a,134){}
-// item(FEAT_STATIONS, jps_platform_s_roof_metal_stairs_b,135){}
-// item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_a,136){}
-// item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_b,137){}
-// item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_stairs_a,138){}
-// item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_stairs_b,139){}
+item(FEAT_STATIONS, jps_platform_s_roof_metal_stairs_a,134){}
+item(FEAT_STATIONS, jps_platform_s_roof_metal_stairs_b,135){}
+item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_a,136){}
+item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_b,137){}
+item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_stairs_a,138){}
+item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_stairs_b,139){}
 
 // item(FEAT_STATIONS, jps_platform_s_half_a,140){}
 // item(FEAT_STATIONS, jps_platform_s_half_b,141){}
@@ -50,8 +50,8 @@ item(FEAT_STATIONS, jps_platform_s_roof_metal_b,133){}
 // item(FEAT_STATIONS, jps_platform_s_buffer_roof_shinkansen_a,158){}
 // item(FEAT_STATIONS, jps_platform_s_buffer_roof_shinkansen_b,159){}
 
-// //Modular
-// item(FEAT_STATIONS, jps_platform_s_pedbridge_a,200){}
+//Modular
+// item(FEAT_STATIONS, jps_platform_s_pedbridge_f,200){}
 // item(FEAT_STATIONS, jps_platform_s_pedbridge_b,201){}
 // item(FEAT_STATIONS, jps_platform_s_overpass_bl_a,202){}
 // item(FEAT_STATIONS, jps_platform_s_overpass_br_a,203){}
