@@ -795,6 +795,10 @@ spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vendi
           hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
       }
       
+      childsprite {
+          sprite: fence_front(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
       building {
         sprite: roof_old(1);
         xextent: 16;
@@ -809,10 +813,6 @@ spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vendi
           hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
       }
 
-      childsprite {
-          sprite: fence_front_roofed(1);
-          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
-      }
   }
 
   spritelayout jps_platform_s_roof_old_b_y {
@@ -832,6 +832,10 @@ spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vendi
           sprite: fence_back(3);
           hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
       }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
       
       building {
         sprite: roof_old(3);
@@ -842,10 +846,6 @@ spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vendi
         zoffset: 4;
       }
 
-      childsprite {
-          sprite: fence_front_roofed(3);
-          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
-      }
 
       childsprite {
           sprite: fence_roofed(3);
