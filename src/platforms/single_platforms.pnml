@@ -1,0 +1,1900 @@
+spriteset(platform, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/platforms.png") {tmpl_platforms(0, 0)}
+
+spriteset(fence, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_std(0, 0)}
+spriteset(fence_roofed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0)}
+
+spriteset(fence_front, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_std(0, 0)}
+spriteset(fence_front_roofed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 0)}
+
+spriteset(fence_back, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_back.png") {tmpl_std(0, 0)}
+
+spriteset(roof_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_metal.png") {tmpl_platform(0, 0)}
+spriteset(roof_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_old.png") {tmpl_platform(0, 0)}
+
+spriteset(deco_lights, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_lights.png") {tmpl_std(0, 0)}
+spriteset(deco_sign, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_sign.png") {tmpl_std(0, 0)}
+spriteset(deco_green_benches, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_green_benches.png") {tmpl_std(0, 0)}
+spriteset(deco_brown_benches, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_brown_benches.png") {tmpl_std(0, 0)}
+spriteset(deco_plants, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_plants.png") {tmpl_std(0, 0)}
+spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vending.png") {tmpl_std(0, 0)}
+
+//empty
+  spritelayout jps_platform_s_empty_a_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_empty_a_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(2);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(2);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_front(2);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_empty_b_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        yoffset: 10;
+        }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(1);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_empty_b_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        xoffset: 10;
+        }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+
+//Lights
+  spritelayout jps_platform_s_lights_a_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_lights(0);
+      }
+  }
+  spritelayout jps_platform_s_lights_a_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(2);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(2);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_lights(2);
+      }
+      childsprite {
+          sprite: fence_front(2);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_lights_b_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        yoffset: 10;
+        }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(1);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_lights(1);
+      }
+  }
+  spritelayout jps_platform_s_lights_b_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        xoffset: 10;
+        }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_lights(3);
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+//
+//Sign
+  spritelayout jps_platform_s_sign_a_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_sign(0);
+      }
+  }
+  spritelayout jps_platform_s_sign_a_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(2);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(2);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_sign(2);
+      }
+      childsprite {
+          sprite: fence_front(2);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_sign_b_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        yoffset: 10;
+        }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(1);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_sign(1);
+      }
+  }
+  spritelayout jps_platform_s_sign_b_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        xoffset: 10;
+        }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_sign(3);
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+//
+//Bench Green
+  spritelayout jps_platform_s_green_benches_a_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_green_benches(0);
+      }
+  }
+  spritelayout jps_platform_s_green_benches_a_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(2);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(2);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_green_benches(2);
+      }
+      childsprite {
+          sprite: fence_front(2);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_green_benches_b_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        yoffset: 10;
+        }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(1);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_green_benches(1);
+      }
+  }
+  spritelayout jps_platform_s_green_benches_b_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        xoffset: 10;
+        }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_green_benches(3);
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+//
+//Bench Brown
+  spritelayout jps_platform_s_brown_benches_a_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_brown_benches(0);
+      }
+  }
+  spritelayout jps_platform_s_brown_benches_a_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(2);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(2);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_brown_benches(2);
+      }
+      childsprite {
+          sprite: fence_front(2);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_brown_benches_b_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        yoffset: 10;
+        }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(1);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_brown_benches(1);
+      }
+  }
+  spritelayout jps_platform_s_brown_benches_b_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        xoffset: 10;
+        }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_brown_benches(3);
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+//
+//Plants
+  spritelayout jps_platform_s_plants_a_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_plants(0);
+      }
+  }
+  spritelayout jps_platform_s_plants_a_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(2);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(2);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_plants(2);
+      }
+      childsprite {
+          sprite: fence_front(2);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_plants_b_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        yoffset: 10;
+        }
+      childsprite {
+          sprite: deco_plants(1);
+      }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(1);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_plants_b_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        xoffset: 10;
+        }
+      childsprite {
+          sprite: deco_plants(3);
+      }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+//Vending
+  spritelayout jps_platform_s_vending_a_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_vending(0);
+      }
+  }
+  spritelayout jps_platform_s_vending_a_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        }
+      childsprite {
+          sprite: fence(2);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(2);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_vending(2);
+      }
+      childsprite {
+          sprite: fence_front(2);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_vending_b_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        yoffset: 10;
+        }
+      childsprite {
+          sprite: fence_back(1);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: deco_vending(1);
+      }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_front(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+  spritelayout jps_platform_s_vending_b_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        xoffset: 10;
+        }
+      childsprite {
+          sprite: deco_plants(3);
+      }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+//
+//old roof
+  spritelayout jps_platform_s_roof_old_a_x {
+    ground {
+        sprite: GROUNDSPRITE_RAIL_X;
+    }
+
+    building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;      yextent: 6;      zextent: 4;
+    }
+
+    childsprite {
+        sprite: fence(0);
+        hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1 < 200));
+    }
+
+    childsprite {
+        sprite: fence_back(0);
+        hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+    }
+
+    childsprite {
+        sprite: fence_front(0);
+        hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+    }
+    building {
+      sprite: roof_old(0);
+      xextent: 16;
+      yextent: 6;
+      zextent: 15;
+      zoffset: 4;
+    }
+
+  }
+
+  spritelayout jps_platform_s_roof_old_a_y {
+      ground {
+          sprite: GROUNDSPRITE_RAIL_Y;
+      }
+
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+      }
+
+
+      childsprite {
+          sprite: fence(2);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1 < 200));
+      }
+      
+      childsprite {
+          sprite: fence_back(2);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+
+      childsprite {
+          sprite: fence_front(2);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: roof_old(2);
+        xextent: 6;
+        yextent: 16;
+        zextent: 15;
+        zoffset: 4;
+      }
+
+  }
+
+  spritelayout jps_platform_s_roof_old_b_x {
+      ground {
+          sprite: GROUNDSPRITE_RAIL_X;
+      }
+
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        yoffset: 10;
+      }
+
+      childsprite {
+          sprite: fence_back(1);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      
+      building {
+        sprite: roof_old(1);
+        xextent: 16;
+        yextent: 6;
+        zextent: 15;
+        yoffset: 10;
+        zoffset: 4;
+      }
+
+      childsprite {
+          sprite: fence_roofed(1);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+
+      childsprite {
+          sprite: fence_front_roofed(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+
+  spritelayout jps_platform_s_roof_old_b_y {
+      ground {
+          sprite: GROUNDSPRITE_RAIL_Y;
+      }
+
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        xoffset: 10;
+      }
+
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      
+      building {
+        sprite: roof_old(3);
+        xextent: 6;
+        yextent: 16;
+        zextent: 15;
+        xoffset: 10;
+        zoffset: 4;
+      }
+
+      childsprite {
+          sprite: fence_front_roofed(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+
+      childsprite {
+          sprite: fence_roofed(3);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+  }
+//
+//metal roof
+  spritelayout jps_platform_s_roof_metal_a_x {
+    ground {
+        sprite: GROUNDSPRITE_RAIL_X;
+    }
+
+    building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;      yextent: 6;      zextent: 4;
+    }
+
+    childsprite {
+        sprite: fence(0);
+        hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1 < 200));
+    }
+
+    childsprite {
+        sprite: fence_back(0);
+        hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+    }
+
+    building {
+      sprite: roof_metal(0);
+      xextent: 16;
+      yextent: 6;
+      zextent: 4;
+      zoffset: 4;
+    }
+    childsprite {
+        sprite: fence_front_roofed(0);
+        hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+    }
+
+  }
+
+  spritelayout jps_platform_s_roof_metal_a_y {
+      ground {
+          sprite: GROUNDSPRITE_RAIL_Y;
+      }
+
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 15;
+      }
+
+
+      childsprite {
+          sprite: fence(2);
+          hide_sprite: (nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1 < 200));
+      }
+      
+      childsprite {
+          sprite: fence_back(2);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+
+      building {
+        sprite: roof_metal(2);
+        xextent: 6;
+        yextent: 16;
+        zextent: 15;
+        zoffset: 4;
+      }
+
+      childsprite {
+          sprite: fence_front_roofed(2);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+
+  spritelayout jps_platform_s_roof_metal_b_x {
+      ground {
+          sprite: GROUNDSPRITE_RAIL_X;
+      }
+
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 4;
+        yoffset: 10;
+      }
+
+      childsprite {
+          sprite: fence_back(1);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      
+      building {
+        sprite: roof_metal(1);
+        xextent: 16;
+        yextent: 6;
+        zextent: 15;
+        yoffset: 10;
+        zoffset: 4;
+      }
+
+      childsprite {
+          sprite: fence_roofed(1);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+
+      childsprite {
+          sprite: fence_front_roofed(1);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+  }
+
+  spritelayout jps_platform_s_roof_metal_b_y {
+      ground {
+          sprite: GROUNDSPRITE_RAIL_Y;
+      }
+
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 6;
+        yextent: 16;
+        zextent: 4;
+        xoffset: 10;
+      }
+
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      
+      building {
+        sprite: roof_metal(3);
+        xextent: 6;
+        yextent: 16;
+        zextent: 15;
+        xoffset: 10;
+        zoffset: 4;
+      }
+
+      childsprite {
+          sprite: fence_front_roofed(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+
+      childsprite {
+          sprite: fence_roofed(3);
+          hide_sprite: (nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200);
+      }
+  }
+//
+
+item(FEAT_STATIONS, jps_platform_s_empty_a) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        1
+    ];
+
+      sprite_layouts: [
+          jps_platform_s_empty_a_x,
+          jps_platform_s_empty_a_y
+      ];
+
+    }
+}
+item(FEAT_STATIONS, jps_platform_s_empty_b) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 1 :
+            current_year < 1985 ? 5 :
+            17,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 3 :
+            current_year < 1985 ? 7 :
+            19,
+            1
+        ),
+        STORE_TEMP(
+          (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+          (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        1
+    ];
+        sprite_layouts: [
+            jps_platform_s_empty_b_x,
+            jps_platform_s_empty_b_y
+        ];
+    }
+}
+//Lights
+  item(FEAT_STATIONS, jps_platform_s_lights_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_LIGHTS);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+
+        sprite_layouts: [
+            jps_platform_s_lights_a_x,
+            jps_platform_s_lights_a_y
+        ];
+
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_lights_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_LIGHTS);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_lights_b_x,
+              jps_platform_s_lights_b_y
+          ];
+      }
+  }
+//
+//Sign
+  item(FEAT_STATIONS, jps_platform_s_sign_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_SIGN);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+
+        sprite_layouts: [
+            jps_platform_s_sign_a_x,
+            jps_platform_s_sign_a_y
+        ];
+
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_sign_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_SIGN);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_sign_b_x,
+              jps_platform_s_sign_b_y
+          ];
+      }
+  }
+//
+//Brown benches
+  item(FEAT_STATIONS, jps_platform_s_brown_benches_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_BROWN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+
+        sprite_layouts: [
+            jps_platform_s_brown_benches_a_x,
+            jps_platform_s_brown_benches_a_y
+        ];
+
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_brown_benches_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_BROWN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_brown_benches_b_x,
+              jps_platform_s_brown_benches_b_y
+          ];
+      }
+  }
+//
+//Green Benches
+  item(FEAT_STATIONS, jps_platform_s_green_benches_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_GREEN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+
+        sprite_layouts: [
+            jps_platform_s_green_benches_a_x,
+            jps_platform_s_green_benches_a_y
+        ];
+
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_green_benches_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_GREEN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_green_benches_b_x,
+              jps_platform_s_green_benches_b_y
+          ];
+      }
+  }
+//
+//Brown Benches
+  item(FEAT_STATIONS, jps_platform_s_brown_benches_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_GREEN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+
+        sprite_layouts: [
+            jps_platform_s_brown_benches_a_x,
+            jps_platform_s_brown_benches_a_y
+        ];
+
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_brown_benches_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_GREEN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_brown_benches_b_x,
+              jps_platform_s_brown_benches_b_y
+          ];
+      }
+  }
+//
+//Brown Benches
+  item(FEAT_STATIONS, jps_platform_s_brown_benches_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_GREEN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+
+        sprite_layouts: [
+            jps_platform_s_brown_benches_a_x,
+            jps_platform_s_brown_benches_a_y
+        ];
+
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_brown_benches_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_GREEN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_brown_benches_b_x,
+              jps_platform_s_brown_benches_b_y
+          ];
+      }
+  }
+//
+//Plants
+  item(FEAT_STATIONS, jps_platform_s_plants_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_GREEN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+
+        sprite_layouts: [
+            jps_platform_s_plants_a_x,
+            jps_platform_s_plants_a_y
+        ];
+
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_plants_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_VENDING);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_plants_b_x,
+              jps_platform_s_plants_b_y
+          ];
+      }
+  }
+//
+//Plants
+  item(FEAT_STATIONS, jps_platform_s_vending_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_GREEN_BENCHES);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+              (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+
+        sprite_layouts: [
+            jps_platform_s_vending_a_x,
+            jps_platform_s_vending_a_y
+        ];
+
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_vending_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_VENDING);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_vending_b_x,
+              jps_platform_s_vending_b_y
+          ];
+      }
+  }
+//
+//Roof Old
+  item(FEAT_STATIONS, jps_platform_s_roof_old_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_ROOF_OLD);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_roof_old_a_x,
+              jps_platform_s_roof_old_a_y
+          ];
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_roof_old_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_ROOF_OLD);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_roof_old_b_x,
+              jps_platform_s_roof_old_b_y
+          ];
+      }
+  }
+//
+//Roof Metal
+  item(FEAT_STATIONS, jps_platform_s_roof_metal_a) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_ROOF_METAL);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 0 :
+              current_year < 1985 ? 4 :
+              16,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 2 :
+              current_year < 1985 ? 6 :
+              18,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_roof_metal_a_x,
+              jps_platform_s_roof_metal_a_y
+          ];
+      }
+  }
+  item(FEAT_STATIONS, jps_platform_s_roof_metal_b) {
+      property {
+          class: "JPS2";
+          name: string(STR_SINGLE_ROOF_METAL);
+          classname: string(STR_STATION_NAME);
+      }
+
+      graphics {
+        prepare_layout: [
+          STORE_TEMP(
+              current_year < 1951 ? 1 :
+              current_year < 1985 ? 5 :
+              17,
+              0
+          ),
+          STORE_TEMP(
+              current_year < 1951 ? 3 :
+              current_year < 1985 ? 7 :
+              19,
+              1
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+              2
+          ),
+          STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+              platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+              3
+          ),
+          1
+      ];
+          sprite_layouts: [
+              jps_platform_s_roof_metal_b_x,
+              jps_platform_s_roof_metal_b_y
+          ];
+      }
+  }
+//

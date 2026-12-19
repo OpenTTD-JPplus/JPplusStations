@@ -1,0 +1,14 @@
+switch(FEAT_STATIONS,SELF,is_fenced, nearby_tile_station_id(0,-1)){
+  101: return 1;
+  // 103: return 1;
+  // 105: return 1;
+  // 107: return 1;
+  // 109: return 1;
+  // 111: return 1;
+  // 113: return 1;
+  // 115: return 1;
+  // 117: return 1;
+  // 119: return 1;
+  // 121: return 1;
+  return 0;
+}
