@@ -137,17 +137,6 @@ spriteset(deco_plants, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_plants
 spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vending.png") {tmpl_std(0, 0)}
 spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png") {tmpl_std(0, 0)}
 
-switch (FEAT_STATIONS, SELF, platform_graphics_switch, [
-    STORE_TEMP(
-        current_year < 1951 ? 0 :
-        current_year < 1985 ? 1 :
-        2,
-        0
-    )
-]) {
-    return 0;
-}
-
 
   spritelayout jps_platform_s_empty_a_x {
       ground {sprite: GROUNDSPRITE_RAIL_X;}
@@ -1752,8 +1741,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               3
           ),
           STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
-          4),
-            1
+          4)
       ];
           sprite_layouts: [
               jps_platform_s_empty_b_x,
@@ -1793,9 +1781,8 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
-          4),
-            1
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+          4)
         ];
 
           sprite_layouts: [
@@ -1879,7 +1866,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -1965,7 +1952,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2051,7 +2038,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2109,7 +2096,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
     item(FEAT_STATIONS, jps_platform_s_brown_benches_a) {
         property {
             class: "JPS2";
-            name: string(STR_SINGLE_GREEN_BENCHES);
+            name: string(STR_SINGLE_BROWN_BENCHES);
             classname: string(STR_STATION_NAME);
         }
 
@@ -2137,7 +2124,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2152,7 +2139,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
     item(FEAT_STATIONS, jps_platform_s_brown_benches_b) {
         property {
             class: "JPS2";
-            name: string(STR_SINGLE_GREEN_BENCHES);
+            name: string(STR_SINGLE_BROWN_BENCHES);
             classname: string(STR_STATION_NAME);
         }
 
@@ -2195,7 +2182,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
     item(FEAT_STATIONS, jps_platform_s_plants_a) {
         property {
             class: "JPS2";
-            name: string(STR_SINGLE_GREEN_BENCHES);
+            name: string(STR_SINGLE_PLANTS);
             classname: string(STR_STATION_NAME);
         }
 
@@ -2223,7 +2210,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2237,7 +2224,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
     item(FEAT_STATIONS, jps_platform_s_plants_b) {
         property {
             class: "JPS2";
-            name: string(STR_SINGLE_VENDING);
+            name: string(STR_SINGLE_PLANTS);
             classname: string(STR_STATION_NAME);
         }
 
@@ -2280,7 +2267,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
     item(FEAT_STATIONS, jps_platform_s_vending_a) {
         property {
             class: "JPS2";
-            name: string(STR_SINGLE_GREEN_BENCHES);
+            name: string(STR_SINGLE_VENDING);
             classname: string(STR_STATION_NAME);
         }
 
@@ -2308,7 +2295,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2394,7 +2381,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2480,7 +2467,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2564,7 +2551,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2648,7 +2635,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2732,7 +2719,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
@@ -2816,7 +2803,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 0 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
           4),
             1
         ];
