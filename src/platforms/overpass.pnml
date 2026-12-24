@@ -1,0 +1,231 @@
+spritelayout jps_overpass_stairs_a_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 8;
+      }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(LOAD_TEMP(5));
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+spritelayout jps_overpass_stairs_a_y {
+  ground {sprite: GROUNDSPRITE_RAIL_Y;}
+  building {
+    sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+    xextent: 6;
+    yextent: 16;
+    zextent: 8;
+  }
+  childsprite {
+      sprite: fence(2);
+      hide_sprite: LOAD_TEMP(4);
+  }
+  childsprite {
+      sprite: fence_front(2);
+      hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+  }
+  childsprite {
+      sprite: fence_back(2);
+      hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+  }
+  building {
+    sprite: overpass_stairs(2+LOAD_TEMP(5));
+    xextent: 16;
+    yextent: 16;
+    zextent: 16;
+    zoffset: 8;
+  }
+}
+spritelayout jps_overpass_stairs_b_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3)+1);
+        xextent: 16;
+        yextent: 6;
+        zextent: 8;
+        yoffset: 10;
+      }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(1+LOAD_TEMP(5));
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+
+spritelayout jps_overpass_stairs_b_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3)+1);
+        xextent: 6;
+        yextent: 16;
+        zextent: 8;
+        xoffset: 10;
+      }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(3+LOAD_TEMP(5));
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+//
+spritelayout jps_overpass_stairs_aa_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 8;
+      }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(4);
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+spritelayout jps_overpass_stairs_aa_y {
+  ground {sprite: GROUNDSPRITE_RAIL_Y;}
+  building {
+    sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+    xextent: 6;
+    yextent: 16;
+    zextent: 8;
+  }
+  childsprite {
+      sprite: fence(2);
+      hide_sprite: LOAD_TEMP(4);
+  }
+  childsprite {
+      sprite: fence_front(2);
+      hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+  }
+  childsprite {
+      sprite: fence_back(2);
+      hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+  }
+  building {
+    sprite: overpass_stairs(2+4);
+    xextent: 16;
+    yextent: 16;
+    zextent: 16;
+    zoffset: 8;
+  }
+}
+spritelayout jps_overpass_stairs_bb_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3)+1);
+        xextent: 16;
+        yextent: 6;
+        zextent: 8;
+        yoffset: 10;
+      }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(1+4);
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+
+spritelayout jps_overpass_stairs_bb_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3)+1);
+        xextent: 6;
+        yextent: 16;
+        zextent: 8;
+        xoffset: 10;
+      }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(3+4);
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }

@@ -15,6 +15,8 @@ grf {
 if (grf_current_status("YZ\AA\02")==0&&grf_future_status("YZ\AA\02")==0){
   error(WARNING, string(STR_JP_TRACKS));
 }
+# 2 "src/JPstations.pnml" 2
+# 1 "src/import/templates.pnml" 1
 
 template tmpl_platforms(x,y) {
   [8+x, 7+y, 64, 122, -31, -91]
@@ -76,8 +78,59 @@ template tmpl_purchase(x,y) {
   [8, 7, 64, 122, 0+x, -88+y]
   [168, 7, 64, 122, -20+x, -98+y]
 }
-# 2 "src/JPstations.pnml" 2
+
+template tmpl_overpass() {
+  [8, 7, 64, 122, -32, -82]
+  [88, 7, 64, 122, -32, -82]
+  [168, 7, 64, 122, -31, -83]
+  [248, 7, 64, 122, -31, -83]
+
+  [320+8, 7, 64, 122, -32, -82]
+  [320+88, 7, 64, 122, -32, -82]
+  [320+168, 7, 64, 122, -32, -83]
+  [320+248, 7, 64, 122, -32, -83]
+
+  [640+8, 7, 64, 122, -32, -82]
+  [640+88, 7, 64, 122, -32, -82]
+  [640+168, 7, 64, 122, -32, -83]
+  [640+248, 7, 64, 122, -32, -83]
+}
+# 3 "src/JPstations.pnml" 2
+# 1 "src/import/graphics.pnml" 1
+spriteset(platform, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/platforms.png") {tmpl_platforms(0, 0)}
+
+spriteset(fence, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_std(0, 0)}
+spriteset(fence_roofed_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0, 0, 0, 0, 0, 0, -2)}
+spriteset(fence_roofed_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0, 0, 0, 0, 0, 0, 0)}
+spriteset(fence_roofed_shinkansen, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0, 0, 0, 0, 0, 0, 3)}
+
+spriteset(fence_front, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_std(0, 0)}
+spriteset(fence_front_roofed_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 2, -1, 0, 6, -3, 6, -2)}
+spriteset(fence_front_roofed_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 2, 0, 0, 0, 0, 0, 0)}
+spriteset(fence_front_roofed_shinkansen, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 5, 2, -1, 0, 3, 0, 3)}
+
+spriteset(fence_back, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_back.png") {tmpl_std(0, 0)}
+
+spriteset(roof_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_old.png") {tmpl_platform(0, 0)}
+spriteset(roof_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_metal.png") {tmpl_platform(0, 0)}
+spriteset(roof_metal_underpass, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_metal_underpass.png") {tmpl_platform(0, 0)}
+spriteset(roof_shinkansen, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_shinkansen.png") {tmpl_platform(0, 0)}
+spriteset(roof_shinkansen_underpass, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_shinkansen_underpass.png") {tmpl_platform(0, 0)}
+
+
+spriteset(deco_lights, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_lights.png") {tmpl_std(0, 0)}
+spriteset(deco_sign, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_sign.png") {tmpl_std(0, 0)}
+spriteset(deco_green_benches, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_green_benches.png") {tmpl_std(0, 0)}
+spriteset(deco_brown_benches, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_brown_benches.png") {tmpl_std(0, 0)}
+spriteset(deco_plants, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_plants.png") {tmpl_std(0, 0)}
+spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vending.png") {tmpl_std(0, 0)}
+spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png") {tmpl_std(0, 0)}
+
+spriteset(overpass_stairs, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/overpass/overpass_stairs.png") {tmpl_overpass()}
+# 4 "src/JPstations.pnml" 2
 # 1 "src/platforms/items.pnml" 1
+item(FEAT_STATIONS, jps_platform_s_empty_wp_a,50){}
+
 item(FEAT_STATIONS, jps_platform_s_empty_a,100){}
 item(FEAT_STATIONS, jps_platform_s_empty_b,101){}
 item(FEAT_STATIONS, jps_platform_s_plants_a,102){}
@@ -107,35 +160,13 @@ item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_a,136){}
 item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_b,137){}
 item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_stairs_a,138){}
 item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_stairs_b,139){}
-# 61 "src/platforms/items.pnml"
+# 56 "src/platforms/items.pnml"
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_a,200){}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_b,201){}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_a,202){}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
+# 69 "src/platforms/items.pnml"
 # 1 "src/platforms/single_platforms.pnml" 1
-spriteset(platform, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/platforms.png") {tmpl_platforms(0, 0)}
-
-spriteset(fence, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_std(0, 0)}
-spriteset(fence_roofed_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0, 0, 0, 0, 0, 0, -2)}
-spriteset(fence_roofed_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0, 0, 0, 0, 0, 0, 0)}
-spriteset(fence_roofed_shinkansen, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0, 0, 0, 0, 0, 0, 3)}
-
-spriteset(fence_front, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_std(0, 0)}
-spriteset(fence_front_roofed_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 2, -1, 0, 6, -3, 6, -2)}
-spriteset(fence_front_roofed_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 2, 0, 0, 0, 0, 0, 0)}
-spriteset(fence_front_roofed_shinkansen, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 5, 2, -1, 0, 3, 0, 3)}
-
-spriteset(fence_back, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_back.png") {tmpl_std(0, 0)}
-
-spriteset(roof_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_old.png") {tmpl_platform(0, 0)}
-spriteset(roof_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_metal.png") {tmpl_platform(0, 0)}
-spriteset(roof_metal_underpass, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_metal_underpass.png") {tmpl_platform(0, 0)}
-spriteset(roof_shinkansen, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_shinkansen.png") {tmpl_platform(0, 0)}
-spriteset(roof_shinkansen_underpass, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_shinkansen_underpass.png") {tmpl_platform(0, 0)}
-
-spriteset(deco_lights, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_lights.png") {tmpl_std(0, 0)}
-spriteset(deco_sign, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_sign.png") {tmpl_std(0, 0)}
-spriteset(deco_green_benches, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_green_benches.png") {tmpl_std(0, 0)}
-spriteset(deco_brown_benches, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_brown_benches.png") {tmpl_std(0, 0)}
-spriteset(deco_plants, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_plants.png") {tmpl_std(0, 0)}
-spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vending.png") {tmpl_std(0, 0)}
-spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png") {tmpl_std(0, 0)}
 
 
   spritelayout jps_platform_s_empty_a_x {
@@ -144,7 +175,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(0);
@@ -165,7 +196,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(2);
@@ -186,7 +217,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
         }
       childsprite {
@@ -208,7 +239,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
         }
       childsprite {
@@ -232,7 +263,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(0);
@@ -256,7 +287,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(2);
@@ -280,7 +311,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
         }
       childsprite {
@@ -305,7 +336,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
         }
       childsprite {
@@ -332,7 +363,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(0);
@@ -356,7 +387,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(2);
@@ -380,7 +411,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
         }
       childsprite {
@@ -405,7 +436,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
         }
       childsprite {
@@ -432,7 +463,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(0);
@@ -456,7 +487,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(2);
@@ -480,7 +511,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
         }
       childsprite {
@@ -505,7 +536,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
         }
       childsprite {
@@ -532,7 +563,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(0);
@@ -556,7 +587,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(2);
@@ -580,7 +611,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
         }
       childsprite {
@@ -605,7 +636,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
         }
       childsprite {
@@ -632,7 +663,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(0);
@@ -656,7 +687,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(2);
@@ -680,7 +711,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
         }
       childsprite {
@@ -705,7 +736,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
         }
       childsprite {
@@ -732,7 +763,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(0);
@@ -756,7 +787,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(2);
@@ -780,7 +811,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
         }
       childsprite {
@@ -805,7 +836,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
         }
       childsprite {
@@ -832,7 +863,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(0);
@@ -856,7 +887,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         }
       childsprite {
           sprite: fence(2);
@@ -880,7 +911,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
         }
       childsprite {
@@ -905,7 +936,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
         }
       childsprite {
@@ -933,7 +964,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
 
     building {
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
-        xextent: 16; yextent: 6; zextent: 4;
+        xextent: 16; yextent: 6; zextent: 8;
     }
 
     childsprite {
@@ -969,7 +1000,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
       }
 
 
@@ -1006,7 +1037,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
       }
 
@@ -1044,7 +1075,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
       }
 
@@ -1081,7 +1112,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
 
     building {
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
-        xextent: 16; yextent: 6; zextent: 4;
+        xextent: 16; yextent: 6; zextent: 8;
     }
 
     childsprite {
@@ -1154,7 +1185,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
       }
 
@@ -1192,7 +1223,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
       }
 
@@ -1229,7 +1260,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
 
     building {
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
-        xextent: 16; yextent: 6; zextent: 4;
+        xextent: 16; yextent: 6; zextent: 8;
     }
 
     childsprite {
@@ -1302,7 +1333,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
       }
 
@@ -1340,7 +1371,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
       }
 
@@ -1377,7 +1408,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
 
     building {
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
-        xextent: 16; yextent: 6; zextent: 4;
+        xextent: 16; yextent: 6; zextent: 8;
     }
 
     childsprite {
@@ -1450,7 +1481,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
       }
 
@@ -1488,7 +1519,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
       }
 
@@ -1525,7 +1556,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
 
     building {
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
-        xextent: 16; yextent: 6; zextent: 4;
+        xextent: 16; yextent: 6; zextent: 8;
     }
 
     childsprite {
@@ -1598,7 +1629,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16;
         yextent: 6;
-        zextent: 4;
+        zextent: 8;
         yoffset: 10;
       }
 
@@ -1636,7 +1667,7 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
         sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 6;
         yextent: 16;
-        zextent: 4;
+        zextent: 8;
         xoffset: 10;
       }
 
@@ -1666,6 +1697,49 @@ spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png
   }
 
 
+item(FEAT_STATIONS, jps_platform_s_empty_wp_a) {
+    property {
+        class: "WAYP";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
+        4),
+
+    ];
+
+      sprite_layouts: [
+          jps_platform_s_empty_a_x,
+          jps_platform_s_empty_a_y
+      ];
+
+    }
+}
 item(FEAT_STATIONS, jps_platform_s_empty_a) {
     property {
         class: "JPS2";
@@ -1697,7 +1771,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_a) {
             platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
             3
         ),
-        STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+        STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
         4),
 
     ];
@@ -1740,7 +1814,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
               3
           ),
-          STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+          STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4)
       ];
           sprite_layouts: [
@@ -1781,7 +1855,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4)
         ];
 
@@ -1823,7 +1897,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
             4),
             1
         ];
@@ -1866,7 +1940,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -1909,7 +1983,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -1952,7 +2026,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -1995,7 +2069,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2038,7 +2112,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2081,7 +2155,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2124,7 +2198,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2167,7 +2241,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2210,7 +2284,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2252,7 +2326,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2295,7 +2369,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2338,7 +2412,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2381,7 +2455,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2424,7 +2498,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2467,7 +2541,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2508,7 +2582,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2551,7 +2625,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2592,7 +2666,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2635,7 +2709,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2676,7 +2750,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2719,7 +2793,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2760,7 +2834,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2803,7 +2877,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2844,7 +2918,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
                 3
             ),
-            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 200 ? 1 : 0,
+            STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
           4),
             1
         ];
@@ -2854,5 +2928,410 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             ];
         }
     }
-# 62 "src/platforms/items.pnml" 2
-# 2 "src/JPstations.pnml" 2
+# 70 "src/platforms/items.pnml" 2
+# 5 "src/JPstations.pnml" 2
+# 1 "src/platforms/overpass.pnml" 1
+spritelayout jps_overpass_stairs_a_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 8;
+      }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(LOAD_TEMP(5));
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+spritelayout jps_overpass_stairs_a_y {
+  ground {sprite: GROUNDSPRITE_RAIL_Y;}
+  building {
+    sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+    xextent: 6;
+    yextent: 16;
+    zextent: 8;
+  }
+  childsprite {
+      sprite: fence(2);
+      hide_sprite: LOAD_TEMP(4);
+  }
+  childsprite {
+      sprite: fence_front(2);
+      hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+  }
+  childsprite {
+      sprite: fence_back(2);
+      hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+  }
+  building {
+    sprite: overpass_stairs(2+LOAD_TEMP(5));
+    xextent: 16;
+    yextent: 16;
+    zextent: 16;
+    zoffset: 8;
+  }
+}
+spritelayout jps_overpass_stairs_b_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3)+1);
+        xextent: 16;
+        yextent: 6;
+        zextent: 8;
+        yoffset: 10;
+      }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(1+LOAD_TEMP(5));
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+
+spritelayout jps_overpass_stairs_b_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3)+1);
+        xextent: 6;
+        yextent: 16;
+        zextent: 8;
+        xoffset: 10;
+      }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(3+LOAD_TEMP(5));
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+
+spritelayout jps_overpass_stairs_aa_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
+        xextent: 16;
+        yextent: 6;
+        zextent: 8;
+      }
+      childsprite {
+          sprite: fence(0);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(4);
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+spritelayout jps_overpass_stairs_aa_y {
+  ground {sprite: GROUNDSPRITE_RAIL_Y;}
+  building {
+    sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3));
+    xextent: 6;
+    yextent: 16;
+    zextent: 8;
+  }
+  childsprite {
+      sprite: fence(2);
+      hide_sprite: LOAD_TEMP(4);
+  }
+  childsprite {
+      sprite: fence_front(2);
+      hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+  }
+  childsprite {
+      sprite: fence_back(2);
+      hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+  }
+  building {
+    sprite: overpass_stairs(2+4);
+    xextent: 16;
+    yextent: 16;
+    zextent: 16;
+    zoffset: 8;
+  }
+}
+spritelayout jps_overpass_stairs_bb_x {
+      ground {sprite: GROUNDSPRITE_RAIL_X;}
+      building {
+        sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3)+1);
+        xextent: 16;
+        yextent: 6;
+        zextent: 8;
+        yoffset: 10;
+      }
+      childsprite {
+          sprite: fence(1);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(0);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(0);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(1+4);
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+
+spritelayout jps_overpass_stairs_bb_y {
+      ground {sprite: GROUNDSPRITE_RAIL_Y;}
+      building {
+        sprite: platform(LOAD_TEMP(1)+LOAD_TEMP(2)+LOAD_TEMP(3)+1);
+        xextent: 6;
+        yextent: 16;
+        zextent: 8;
+        xoffset: 10;
+      }
+      childsprite {
+          sprite: fence(3);
+          hide_sprite: LOAD_TEMP(4);
+      }
+      childsprite {
+          sprite: fence_front(3);
+          hide_sprite: platform_position_from_end(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      childsprite {
+          sprite: fence_back(3);
+          hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
+      }
+      building {
+        sprite: overpass_stairs(3+4);
+        xextent: 16;
+        yextent: 16;
+        zextent: 16;
+        zoffset: 8;
+      }
+  }
+# 6 "src/JPstations.pnml" 2
+# 1 "src/platforms/overpass_items.pnml" 1
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_a) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION)) ? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        STORE_TEMP((nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250) ? 1 : 0,
+        4),
+    ];
+
+      sprite_layouts: [
+          jps_overpass_stairs_a_x,
+          jps_overpass_stairs_a_y
+      ];
+
+    }
+}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_b) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION)) ? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
+        4),
+        STORE_TEMP(0, 5),
+    ];
+
+      sprite_layouts: [
+          jps_overpass_stairs_b_x,
+          jps_overpass_stairs_b_y
+      ];
+
+    }
+}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_a) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION)) ? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
+        4),
+    ];
+
+      sprite_layouts: [
+          jps_overpass_stairs_aa_x,
+          jps_overpass_stairs_aa_y
+      ];
+
+    }
+}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION)) ? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
+        4),
+    ];
+
+      sprite_layouts: [
+          jps_overpass_stairs_bb_x,
+          jps_overpass_stairs_bb_y
+      ];
+
+
+    }
+}
+# 6 "src/JPstations.pnml" 2

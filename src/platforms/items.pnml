@@ -1,3 +1,5 @@
+item(FEAT_STATIONS, jps_platform_s_empty_wp_a,50){}
+
 item(FEAT_STATIONS, jps_platform_s_empty_a,100){}
 item(FEAT_STATIONS, jps_platform_s_empty_b,101){}
 item(FEAT_STATIONS, jps_platform_s_plants_a,102){}
@@ -51,11 +53,17 @@ item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_stairs_b,139){}
 // item(FEAT_STATIONS, jps_platform_s_buffer_roof_shinkansen_b,159){}
 
 //Modular
-// item(FEAT_STATIONS, jps_platform_s_pedbridge_f,200){}
-// item(FEAT_STATIONS, jps_platform_s_pedbridge_b,201){}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_a,200){}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_b,201){}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_a,202){}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
+
 // item(FEAT_STATIONS, jps_platform_s_overpass_bl_a,202){}
-// item(FEAT_STATIONS, jps_platform_s_overpass_br_a,203){}
-// item(FEAT_STATIONS, jps_platform_s_overpass_gr_a,204){}
-// item(FEAT_STATIONS, jps_platform_s_modularstair_gr_a,205){}
+// item(FEAT_STATIONS, jps_platform_s_overpass_bl_db_a,203){}
+// item(FEAT_STATIONS, jps_platform_s_overpass_br_a,204){}
+// item(FEAT_STATIONS, jps_platform_s_overpass_br_db_a,205){}
+// item(FEAT_STATIONS, jps_platform_s_overpass_gr_a,206){}
+// item(FEAT_STATIONS, jps_platform_s_overpass_gr_db_a,207){}
+// item(FEAT_STATIONS, jps_platform_s_modularstair_a,208){}
 
 #include "single_platforms.pnml"

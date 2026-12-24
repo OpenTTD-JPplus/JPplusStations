@@ -1,0 +1,170 @@
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_a) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION)) ? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        STORE_TEMP((nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250) ? 1 : 0,
+        4),
+    ];
+
+      sprite_layouts: [
+          jps_overpass_stairs_a_x,
+          jps_overpass_stairs_a_y
+      ];
+
+    }
+}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_b) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION)) ? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
+        4),
+        STORE_TEMP(0, 5),
+    ];
+
+      sprite_layouts: [
+          jps_overpass_stairs_b_x,
+          jps_overpass_stairs_b_y
+      ];
+
+    }
+}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_a) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION)) ? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
+        4),
+    ];
+
+      sprite_layouts: [
+          jps_overpass_stairs_aa_x,
+          jps_overpass_stairs_aa_y
+      ];
+
+    }
+}
+item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b) {
+    property {
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+    }
+
+    graphics {
+      prepare_layout: [
+        STORE_TEMP(
+            current_year < 1951 ? 0 :
+            current_year < 1985 ? 4 :
+            16,
+            0
+        ),
+        STORE_TEMP(
+            current_year < 1951 ? 2 :
+            current_year < 1985 ? 6 :
+            18,
+            1
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION)) ? 0 :
+            platform_position_from_start(PLATFORM_SAME_DIRECTION)==0 ? 4 : 0,
+            2
+        ),
+        STORE_TEMP(
+            (platform_position_from_start(PLATFORM_SAME_DIRECTION)==platform_position_from_end(PLATFORM_SAME_DIRECTION))? 0 :
+            platform_position_from_end(PLATFORM_SAME_DIRECTION)==0 ? 8 : 0,
+            3
+        ),
+        STORE_TEMP(nearby_tile_is_station(0, 1) && nearby_tile_station_id(0, 1) % 2 == 0 && nearby_tile_station_id(0, 1) < 250 ? 1 : 0,
+        4),
+    ];
+
+      sprite_layouts: [
+          jps_overpass_stairs_bb_x,
+          jps_overpass_stairs_bb_y
+      ];
+
+
+    }
+}

@@ -1,0 +1,30 @@
+spriteset(platform, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/platforms.png") {tmpl_platforms(0, 0)}
+
+spriteset(fence, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_std(0, 0)}
+spriteset(fence_roofed_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0, 0, 0, 0, 0, 0, -2)}
+spriteset(fence_roofed_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0, 0, 0, 0, 0, 0, 0)}
+spriteset(fence_roofed_shinkansen, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_side.png") {tmpl_roofed(0, 0, 0, 0, 0, 0, 0, 3)}
+
+spriteset(fence_front, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_std(0, 0)}
+spriteset(fence_front_roofed_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 2, -1, 0, 6, -3, 6, -2)}
+spriteset(fence_front_roofed_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 2, 0, 0, 0, 0, 0, 0)}
+spriteset(fence_front_roofed_shinkansen, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_front.png") {tmpl_roofed(0, 5, 2, -1, 0, 3, 0, 3)}
+
+spriteset(fence_back, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/fence/fence_back.png") {tmpl_std(0, 0)}
+
+spriteset(roof_old, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_old.png") {tmpl_platform(0, 0)}
+spriteset(roof_metal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_metal.png") {tmpl_platform(0, 0)}
+spriteset(roof_metal_underpass, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_metal_underpass.png") {tmpl_platform(0, 0)}
+spriteset(roof_shinkansen, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_shinkansen.png") {tmpl_platform(0, 0)}
+spriteset(roof_shinkansen_underpass, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/roof/roof_shinkansen_underpass.png") {tmpl_platform(0, 0)}
+
+
+spriteset(deco_lights, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_lights.png") {tmpl_std(0, 0)}
+spriteset(deco_sign, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_sign.png") {tmpl_std(0, 0)}
+spriteset(deco_green_benches, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_green_benches.png") {tmpl_std(0, 0)}
+spriteset(deco_brown_benches, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_brown_benches.png") {tmpl_std(0, 0)}
+spriteset(deco_plants, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_plants.png") {tmpl_std(0, 0)}
+spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vending.png") {tmpl_std(0, 0)}
+spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png") {tmpl_std(0, 0)}
+
+spriteset(overpass_stairs, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/overpass/overpass_stairs.png") {tmpl_overpass()}

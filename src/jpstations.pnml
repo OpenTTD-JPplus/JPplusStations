@@ -1,2 +1,6 @@
 #include "import/header.pnml"
+#include "import/templates.pnml"
+#include "import/graphics.pnml"
 #include "platforms/items.pnml"
+#include "platforms/overpass.pnml"
+#include "platforms/overpass_items.pnml"
