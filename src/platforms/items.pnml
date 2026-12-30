@@ -65,5 +65,3 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
 // item(FEAT_STATIONS, jps_platform_s_overpass_gr_a,206){}
 // item(FEAT_STATIONS, jps_platform_s_overpass_gr_db_a,207){}
 // item(FEAT_STATIONS, jps_platform_s_modularstair_a,208){}
-
-#include "single_platforms.pnml"

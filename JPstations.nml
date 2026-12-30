@@ -17,40 +17,53 @@ if (grf_current_status("YZ\AA\02")==0&&grf_future_status("YZ\AA\02")==0){
 }
 # 2 "src/JPstations.pnml" 2
 # 1 "src/import/templates.pnml" 1
+cargotable {
+ PASS
+}
 
 template tmpl_platforms(x,y) {
-  [8+x, 7+y, 64, 122, -31, -91]
-  [88+x, 7+y, 64, 122, -51, -101]
-  [168+x, 7+y, 64, 122, -31, -91]
-  [248+x, 7+y, 64, 122, -11, -101]
 
-  [8+x, 146+y, 64, 122, -31, -91]
-  [88+x, 146+y, 64, 122, -51, -101]
-  [168+x, 146+y, 64, 122, -31, -91]
-  [248+x, 146+y, 64, 122, -11, -101]
+  [0+x, y, 64, 122, -31, -91]
+  [80+x, y, 64, 122, -51, -101]
+  [160+x, y, 64, 122, -31, -91]
+  [240+x, y, 64, 122, -11, -101]
 
-  [320+8+x, 146+y, 64, 122, -31, -91]
-  [320+88+x, 146+y, 64, 122, -51, -101]
-  [320+168+x, 146+y, 64, 122, -31, -91]
-  [320+248+x, 146+y, 64, 122, -11, -101]
-  [632+8+x, 146+y, 64, 122, -31, -91]
-  [632+88+x, 146+y, 64, 122, -51, -101]
-  [632+168+x, 146+y, 64, 122, -31, -91]
-  [632+248+x, 146+y, 64, 122, -11, -101]
+  [0+x, y, 64, 122, -31, -91]
+  [80+x, y, 64, 122, -51, -101]
+  [160+x, y, 64, 122, -31, -91]
+  [240+x, y, 64, 122, -11, -101]
+  [0+x, y, 64, 122, -31, -91]
+  [80+x, y, 64, 122, -51, -101]
+  [160+x, y, 64, 122, -31, -91]
+  [240+x, y, 64, 122, -11, -101]
 
-  [8+x, 285+y, 64, 122, -31, -91]
-  [88+x, 285+y, 64, 122, -51, -101]
-  [168+x, 285+y, 64, 122, -31, -91]
-  [248+x, 285+y, 64, 122, -11, -101]
+  [0+x, 139+y, 64, 122, -31, -91]
+  [80+x, 139+y, 64, 122, -51, -101]
+  [160+x, 139+y, 64, 122, -31, -91]
+  [240+x, 139+y, 64, 122, -11, -101]
 
-  [320+8+x, 285+y, 64, 122, -31, -91]
-  [320+88+x, 285+y, 64, 122, -51, -101]
-  [320+168+x, 285+y, 64, 122, -31, -91]
-  [320+248+x, 285+y, 64, 122, -11, -101]
-  [632+8+x, 285+y, 64, 122, -31, -91]
-  [632+88+x, 285+y, 64, 122, -51, -101]
-  [632+168+x, 285+y, 64, 122, -31, -91]
-  [632+248+x, 285+y, 64, 122, -11, -101]
+  [320+0+x, 139+y, 64, 122, -31, -91]
+  [320+80+x, 139+y, 64, 122, -51, -101]
+  [320+160+x, 139+y, 64, 122, -31, -91]
+  [320+240+x, 139+y, 64, 122, -11, -101]
+  [640+0+x, 139+y, 64, 122, -31, -91]
+  [640+80+x, 139+y, 64, 122, -51, -101]
+  [640+160+x, 139+y, 64, 122, -31, -91]
+  [640+240+x, 139+y, 64, 122, -11, -101]
+
+  [0+x, 278+y, 64, 122, -31, -91]
+  [80+x, 278+y, 64, 122, -51, -101]
+  [160+x, 278+y, 64, 122, -31, -91]
+  [240+x, 278+y, 64, 122, -11, -101]
+
+  [320+0+x, 278+y, 64, 122, -31, -91]
+  [320+80+x, 278+y, 64, 122, -51, -101]
+  [320+160+x, 278+y, 64, 122, -31, -91]
+  [320+240+x, 278+y, 64, 122, -11, -101]
+  [640+0+x, 278+y, 64, 122, -31, -91]
+  [640+80+x, 278+y, 64, 122, -51, -101]
+  [640+160+x, 278+y, 64, 122, -31, -91]
+  [640+240+x, 278+y, 64, 122, -11, -101]
 }
 
 template tmpl_platform(x,y) {
@@ -65,6 +78,13 @@ template tmpl_std(x,y) {
   [88, 7, 64, 122, -20+x, -98+y]
   [168, 7, 64, 122, -20+x, -88+y]
   [248, 7, 64, 122, 0+x, -98+y]
+}
+
+template tmpl_pax(x,y) {
+  [0+x,0+y, 64, 122, 0, -89]
+  [160+x,0+y, 64, 122, -20, -89]
+  [80+x,0+y, 64, 122, -20, -98]
+  [240+x,0+y, 64, 122, 0, -98]
 }
 
 template tmpl_roofed(x1,x2,x3,x4,y1,y2,y3,y4) {
@@ -127,6 +147,17 @@ spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vendi
 spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png") {tmpl_std(0, 0)}
 
 spriteset(overpass_stairs, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/overpass/overpass_stairs.png") {tmpl_overpass()}
+
+spriteset(cargo_pax_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(0,0)}
+spriteset(cargo_pax_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(320,0)}
+spriteset(cargo_pax_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(0,139)}
+spriteset(cargo_pax_4, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(320,139)}
+spriteset(cargo_pax_5, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(640,0)}
+
+spritegroup cargo_pax {
+    little: [cargo_pax_1, cargo_pax_2, cargo_pax_3];
+    lots: [cargo_pax_4, cargo_pax_5];
+}
 # 4 "src/JPstations.pnml" 2
 # 1 "src/platforms/items.pnml" 1
 item(FEAT_STATIONS, jps_platform_s_empty_wp_a,50){}
@@ -165,9 +196,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_a,200){}
 item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_b,201){}
 item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_a,202){}
 item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
-# 69 "src/platforms/items.pnml"
+# 5 "src/JPstations.pnml" 2
 # 1 "src/platforms/single_platforms.pnml" 1
-
 
   spritelayout jps_platform_s_empty_a_x {
       ground {sprite: GROUNDSPRITE_RAIL_X;}
@@ -177,6 +207,9 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 6;
         zextent: 8;
         }
+      childsprite {
+          sprite: DEFAULT(0);
+      }
       childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
@@ -198,6 +231,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         }
+      childsprite {sprite: DEFAULT(1);
+      }
       childsprite {
           sprite: fence(2);
           hide_sprite: LOAD_TEMP(4);
@@ -220,6 +255,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         yoffset: 10;
         }
+      childsprite {sprite: DEFAULT(2);
+      }
       childsprite {
           sprite: fence(1);
           hide_sprite: LOAD_TEMP(4);
@@ -242,6 +279,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         xoffset: 10;
         }
+      childsprite {sprite: DEFAULT(3);
+      }
       childsprite {
           sprite: fence(3);
           hide_sprite: LOAD_TEMP(4);
@@ -265,6 +304,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 6;
         zextent: 8;
         }
+      childsprite {sprite: DEFAULT(0);
+      }
       childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
@@ -289,6 +330,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         }
+      childsprite {sprite: DEFAULT(1);
+      }
       childsprite {
           sprite: fence(2);
           hide_sprite: LOAD_TEMP(4);
@@ -313,10 +356,12 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 6;
         zextent: 8;
         yoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(2);
+      }
       childsprite {
           sprite: fence(1);
-          hide_sprite: LOAD_TEMP(4);
+          hide_sprite: LOAD_TEMP(3);
       }
       childsprite {
           sprite: fence_front(1);
@@ -338,7 +383,9 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         xoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(3);
+      }
       childsprite {
           sprite: fence(3);
           hide_sprite: LOAD_TEMP(4);
@@ -366,6 +413,9 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         }
       childsprite {
+          sprite: DEFAULT(0);
+      }
+      childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
       }
@@ -389,6 +439,9 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         }
+      childsprite {
+          sprite: DEFAULT(1);
+      }
       childsprite {
           sprite: fence(2);
           hide_sprite: LOAD_TEMP(4);
@@ -415,6 +468,9 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yoffset: 10;
         }
       childsprite {
+          sprite: DEFAULT(2);
+      }
+      childsprite {
           sprite: fence(1);
           hide_sprite: LOAD_TEMP(4);
       }
@@ -438,7 +494,10 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         xoffset: 10;
-        }
+      }
+      childsprite {
+          sprite: DEFAULT(3);
+      }
       childsprite {
           sprite: fence(3);
           hide_sprite: LOAD_TEMP(4);
@@ -465,6 +524,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 6;
         zextent: 8;
         }
+      childsprite {sprite: DEFAULT(0);}
       childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
@@ -489,6 +549,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         }
+      childsprite {sprite: DEFAULT(1);
+      }
       childsprite {
           sprite: fence(2);
           hide_sprite: LOAD_TEMP(4);
@@ -515,6 +577,9 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yoffset: 10;
         }
       childsprite {
+          sprite: DEFAULT(2);
+      }
+      childsprite {
           sprite: fence(1);
           hide_sprite: LOAD_TEMP(4);
       }
@@ -540,6 +605,9 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         xoffset: 10;
         }
       childsprite {
+          sprite: DEFAULT(3);
+      }
+      childsprite {
           sprite: fence(3);
           hide_sprite: LOAD_TEMP(4);
       }
@@ -564,7 +632,9 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         xextent: 16;
         yextent: 6;
         zextent: 8;
-        }
+      }
+      childsprite {sprite: DEFAULT(0);
+      }
       childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
@@ -588,7 +658,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         xextent: 6;
         yextent: 16;
         zextent: 8;
-        }
+      }
+      childsprite {sprite: DEFAULT(1);}
       childsprite {
           sprite: fence(2);
           hide_sprite: LOAD_TEMP(4);
@@ -613,7 +684,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 6;
         zextent: 8;
         yoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(2);}
       childsprite {
           sprite: fence(1);
           hide_sprite: LOAD_TEMP(4);
@@ -638,7 +710,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         xoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(3);}
       childsprite {
           sprite: fence(3);
           hide_sprite: LOAD_TEMP(4);
@@ -664,7 +737,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         xextent: 16;
         yextent: 6;
         zextent: 8;
-        }
+      }
+      childsprite {sprite: DEFAULT(0);}
       childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
@@ -688,7 +762,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         xextent: 6;
         yextent: 16;
         zextent: 8;
-        }
+      }
+      childsprite {sprite: DEFAULT(1);}
       childsprite {
           sprite: fence(2);
           hide_sprite: LOAD_TEMP(4);
@@ -713,7 +788,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 6;
         zextent: 8;
         yoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(2);}
       childsprite {
           sprite: deco_plants(1);
       }
@@ -738,7 +814,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         xoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(3);}
       childsprite {
           sprite: deco_plants(3);
       }
@@ -764,7 +841,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         xextent: 16;
         yextent: 6;
         zextent: 8;
-        }
+      }
+      childsprite {sprite: DEFAULT(0);}
       childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
@@ -788,7 +866,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         xextent: 6;
         yextent: 16;
         zextent: 8;
-        }
+      }
+      childsprite {sprite: DEFAULT(1);}
       childsprite {
           sprite: fence(2);
           hide_sprite: LOAD_TEMP(4);
@@ -813,7 +892,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 6;
         zextent: 8;
         yoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(2);}
       childsprite {
           sprite: fence_back(1);
           hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
@@ -838,7 +918,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         xoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(3);}
       childsprite {
           sprite: deco_vending(3);
       }
@@ -864,7 +945,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         xextent: 16;
         yextent: 6;
         zextent: 8;
-        }
+      }
+      childsprite {sprite: DEFAULT(0);}
       childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
@@ -888,7 +970,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         xextent: 6;
         yextent: 16;
         zextent: 8;
-        }
+      }
+      childsprite {sprite: DEFAULT(1);}
       childsprite {
           sprite: fence(2);
           hide_sprite: LOAD_TEMP(4);
@@ -913,7 +996,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 6;
         zextent: 8;
         yoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(2);}
       childsprite {
           sprite: fence_back(1);
           hide_sprite: platform_position_from_start(PLATFORM_SAME_DIRECTION)!=0;
@@ -938,7 +1022,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
         xoffset: 10;
-        }
+      }
+      childsprite {sprite: DEFAULT(3);}
       childsprite {
           sprite: deco_shed(3);
       }
@@ -966,6 +1051,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16; yextent: 6; zextent: 8;
     }
+    childsprite {sprite: DEFAULT(0);}
 
     childsprite {
         sprite: fence(0);
@@ -1002,6 +1088,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 8;
       }
+      childsprite {sprite: DEFAULT(1);}
 
 
       childsprite {
@@ -1040,6 +1127,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         yoffset: 10;
       }
+      childsprite {sprite: DEFAULT(2);}
 
       childsprite {
           sprite: fence_back(1);
@@ -1078,6 +1166,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         xoffset: 10;
       }
+      childsprite {sprite: DEFAULT(3);}
 
       childsprite {
           sprite: fence_back(3);
@@ -1114,6 +1203,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16; yextent: 6; zextent: 8;
     }
+    childsprite {sprite: DEFAULT(0);}
 
     childsprite {
         sprite: fence(0);
@@ -1150,6 +1240,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 20;
       }
+      childsprite {sprite: DEFAULT(1);}
 
 
       childsprite {
@@ -1188,6 +1279,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         yoffset: 10;
       }
+      childsprite {sprite: DEFAULT(2);}
 
       childsprite {
           sprite: fence_back(1);
@@ -1226,6 +1318,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         xoffset: 10;
       }
+      childsprite {sprite: DEFAULT(3);}
 
       childsprite {
           sprite: fence_back(3);
@@ -1262,6 +1355,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16; yextent: 6; zextent: 8;
     }
+    childsprite {sprite: DEFAULT(0);}
 
     childsprite {
         sprite: fence(0);
@@ -1298,6 +1392,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 20;
       }
+      childsprite {sprite: DEFAULT(1);}
 
 
       childsprite {
@@ -1336,6 +1431,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         yoffset: 10;
       }
+      childsprite {sprite: DEFAULT(2);}
 
       childsprite {
           sprite: fence_back(1);
@@ -1374,6 +1470,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         xoffset: 10;
       }
+      childsprite {sprite: DEFAULT(3);}
 
       childsprite {
           sprite: fence_back(3);
@@ -1410,6 +1507,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16; yextent: 6; zextent: 8;
     }
+    childsprite {sprite: DEFAULT(0);}
 
     childsprite {
         sprite: fence(0);
@@ -1446,6 +1544,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 20;
       }
+      childsprite {sprite: DEFAULT(1);}
 
 
       childsprite {
@@ -1484,6 +1583,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         yoffset: 10;
       }
+      childsprite {sprite: DEFAULT(2);}
 
       childsprite {
           sprite: fence_back(1);
@@ -1522,6 +1622,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         xoffset: 10;
       }
+      childsprite {sprite: DEFAULT(3);}
 
       childsprite {
           sprite: fence_back(3);
@@ -1558,6 +1659,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         sprite: platform(LOAD_TEMP(0)+LOAD_TEMP(2)+LOAD_TEMP(3));
         xextent: 16; yextent: 6; zextent: 8;
     }
+    childsprite {sprite: DEFAULT(0);}
 
     childsprite {
         sprite: fence(0);
@@ -1594,6 +1696,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         yextent: 16;
         zextent: 20;
       }
+      childsprite {sprite: DEFAULT(1);}
 
 
       childsprite {
@@ -1632,6 +1735,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         yoffset: 10;
       }
+      childsprite {sprite: DEFAULT(2);}
 
       childsprite {
           sprite: fence_back(1);
@@ -1670,6 +1774,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
         zextent: 8;
         xoffset: 10;
       }
+      childsprite {sprite: DEFAULT(3);}
 
       childsprite {
           sprite: fence_back(3);
@@ -1695,7 +1800,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b,203){}
           hide_sprite: LOAD_TEMP(4);
       }
   }
-
+# 6 "src/JPstations.pnml" 2
+# 1 "src/platforms/single_platforms_items.pnml" 1
 
 item(FEAT_STATIONS, jps_platform_s_empty_wp_a) {
     property {
@@ -1708,14 +1814,14 @@ item(FEAT_STATIONS, jps_platform_s_empty_wp_a) {
       prepare_layout: [
         STORE_TEMP(
             current_year < 1951 ? 0 :
-            current_year < 1985 ? 4 :
-            16,
+            current_year < 1985 ? 12 :
+            24,
             0
         ),
         STORE_TEMP(
             current_year < 1951 ? 2 :
-            current_year < 1985 ? 6 :
-            18,
+            current_year < 1985 ? 14 :
+            26,
             1
         ),
         STORE_TEMP(
@@ -1745,20 +1851,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_a) {
         class: "JPS2";
         name: string(STR_SINGLE_PLAIN);
         classname: string(STR_STATION_NAME);
+        general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
     }
 
     graphics {
       prepare_layout: [
         STORE_TEMP(
             current_year < 1951 ? 0 :
-            current_year < 1985 ? 4 :
-            16,
+            current_year < 1985 ? 12 :
+            24,
             0
         ),
         STORE_TEMP(
             current_year < 1951 ? 2 :
-            current_year < 1985 ? 6 :
-            18,
+            current_year < 1985 ? 14 :
+            26,
             1
         ),
         STORE_TEMP(
@@ -1773,6 +1881,9 @@ item(FEAT_STATIONS, jps_platform_s_empty_a) {
         ),
         STORE_TEMP(nearby_tile_is_station(0, -1) && nearby_tile_station_id(0, -1) % 2 == 1 && nearby_tile_station_id(0, -1) < 250 ? 1 : 0,
         4),
+        STORE_TEMP(
+        0, 10
+    )
 
     ];
 
@@ -1781,27 +1892,31 @@ item(FEAT_STATIONS, jps_platform_s_empty_a) {
           jps_platform_s_empty_a_y
       ];
 
+      default: cargo_pax;
+
     }
 }
 item(FEAT_STATIONS, jps_platform_s_empty_b) {
       property {
-          class: "JPS2";
-          name: string(STR_SINGLE_PLAIN);
-          classname: string(STR_STATION_NAME);
+        class: "JPS2";
+        name: string(STR_SINGLE_PLAIN);
+        classname: string(STR_STATION_NAME);
+        general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
       }
 
       graphics {
         prepare_layout: [
           STORE_TEMP(
               current_year < 1951 ? 1 :
-              current_year < 1985 ? 5 :
-              17,
+              current_year < 1985 ? 13 :
+              25,
               0
           ),
           STORE_TEMP(
               current_year < 1951 ? 3 :
-              current_year < 1985 ? 7 :
-              19,
+              current_year < 1985 ? 15 :
+              27,
               1
           ),
           STORE_TEMP(
@@ -1821,6 +1936,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               jps_platform_s_empty_b_x,
               jps_platform_s_empty_b_y
           ];
+          default: cargo_pax;
       }
   }
 
@@ -1829,20 +1945,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_LIGHTS);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -1863,6 +1981,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               jps_platform_s_lights_a_x,
               jps_platform_s_lights_a_y
           ];
+          default: cargo_pax;
 
         }
     }
@@ -1871,20 +1990,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_LIGHTS);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -1905,6 +2026,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_lights_b_x,
                 jps_platform_s_lights_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -1914,20 +2036,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_SIGN);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -1949,6 +2073,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               jps_platform_s_sign_a_x,
               jps_platform_s_sign_a_y
           ];
+          default: cargo_pax;
 
         }
     }
@@ -1957,20 +2082,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_SIGN);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -1991,6 +2118,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_sign_b_x,
                 jps_platform_s_sign_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2000,20 +2128,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_BROWN_BENCHES);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2035,6 +2165,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               jps_platform_s_brown_benches_a_x,
               jps_platform_s_brown_benches_a_y
           ];
+          default: cargo_pax;
 
         }
     }
@@ -2043,20 +2174,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_BROWN_BENCHES);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2077,6 +2210,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_brown_benches_b_x,
                 jps_platform_s_brown_benches_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2086,20 +2220,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_GREEN_BENCHES);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2121,6 +2257,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               jps_platform_s_green_benches_a_x,
               jps_platform_s_green_benches_a_y
           ];
+          default: cargo_pax;
 
         }
     }
@@ -2129,20 +2266,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_GREEN_BENCHES);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2163,6 +2302,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_green_benches_b_x,
                 jps_platform_s_green_benches_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2172,20 +2312,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_BROWN_BENCHES);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2207,6 +2349,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               jps_platform_s_brown_benches_a_x,
               jps_platform_s_brown_benches_a_y
           ];
+          default: cargo_pax;
 
         }
     }
@@ -2215,20 +2358,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_BROWN_BENCHES);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2249,6 +2394,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_brown_benches_b_x,
                 jps_platform_s_brown_benches_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2258,20 +2404,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_PLANTS);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2293,6 +2441,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               jps_platform_s_plants_a_x,
               jps_platform_s_plants_a_y
           ];
+          default: cargo_pax;
         }
     }
     item(FEAT_STATIONS, jps_platform_s_plants_b) {
@@ -2300,20 +2449,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_PLANTS);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2334,6 +2485,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_plants_b_x,
                 jps_platform_s_plants_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2343,20 +2495,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_VENDING);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2378,6 +2532,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               jps_platform_s_vending_a_x,
               jps_platform_s_vending_a_y
           ];
+          default: cargo_pax;
 
         }
     }
@@ -2386,20 +2541,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_VENDING);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2420,6 +2577,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_vending_b_x,
                 jps_platform_s_vending_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2429,20 +2587,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_SHED);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2464,6 +2624,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
               jps_platform_s_shed_a_x,
               jps_platform_s_shed_a_y
           ];
+          default: cargo_pax;
 
         }
     }
@@ -2472,20 +2633,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_SHED);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2506,6 +2669,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_shed_b_x,
                 jps_platform_s_shed_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2515,20 +2679,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_OLD);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2549,6 +2715,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_roof_old_a_x,
                 jps_platform_s_roof_old_a_y
             ];
+            default: cargo_pax;
         }
     }
     item(FEAT_STATIONS, jps_platform_s_roof_old_b) {
@@ -2556,20 +2723,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_OLD);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2590,6 +2759,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_roof_old_b_x,
                 jps_platform_s_roof_old_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2599,20 +2769,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_METAL);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2633,6 +2805,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_roof_metal_a_x,
                 jps_platform_s_roof_metal_a_y
             ];
+            default: cargo_pax;
         }
     }
     item(FEAT_STATIONS, jps_platform_s_roof_metal_b) {
@@ -2640,20 +2813,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_METAL);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2674,6 +2849,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_roof_metal_b_x,
                 jps_platform_s_roof_metal_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2683,20 +2859,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_METAL_UNDER);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2717,6 +2895,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             jps_platform_s_roof_metal_underpass_a_x,
             jps_platform_s_roof_metal_underpass_a_y
           ];
+          default: cargo_pax;
         }
     }
     item(FEAT_STATIONS, jps_platform_s_roof_metal_underpass_b) {
@@ -2724,20 +2903,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_METAL_UNDER);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2758,6 +2939,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_roof_metal_underpass_b_x,
                 jps_platform_s_roof_metal_underpass_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2767,20 +2949,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_SHINKANSEN);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2801,6 +2985,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_roof_shinkansen_a_x,
                 jps_platform_s_roof_shinkansen_a_y
             ];
+            default: cargo_pax;
         }
     }
     item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_b) {
@@ -2808,20 +2993,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_SHINKANSEN);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+            cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2842,6 +3029,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_roof_shinkansen_b_x,
                 jps_platform_s_roof_shinkansen_b_y
             ];
+            default: cargo_pax;
         }
     }
 
@@ -2851,20 +3039,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_SHINKANSEN_UNDER);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 0 :
-                current_year < 1985 ? 4 :
-                16,
+                current_year < 1985 ? 12 :
+                24,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 2 :
-                current_year < 1985 ? 6 :
-                18,
+                current_year < 1985 ? 14 :
+                26,
                 1
             ),
             STORE_TEMP(
@@ -2885,6 +3075,7 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_roof_shinkansen_underpass_a_x,
                 jps_platform_s_roof_shinkansen_underpass_a_y
             ];
+            default: cargo_pax;
         }
     }
     item(FEAT_STATIONS, jps_platform_s_roof_shinkansen_underpass_b) {
@@ -2892,20 +3083,22 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
             class: "JPS2";
             name: string(STR_SINGLE_ROOF_SHINKANSEN_UNDER);
             classname: string(STR_STATION_NAME);
+            general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
         }
 
         graphics {
           prepare_layout: [
             STORE_TEMP(
                 current_year < 1951 ? 1 :
-                current_year < 1985 ? 5 :
-                17,
+                current_year < 1985 ? 13 :
+                25,
                 0
             ),
             STORE_TEMP(
                 current_year < 1951 ? 3 :
-                current_year < 1985 ? 7 :
-                19,
+                current_year < 1985 ? 15 :
+                27,
                 1
             ),
             STORE_TEMP(
@@ -2926,10 +3119,10 @@ item(FEAT_STATIONS, jps_platform_s_empty_b) {
                 jps_platform_s_roof_shinkansen_underpass_b_x,
                 jps_platform_s_roof_shinkansen_underpass_b_y
             ];
+            default: cargo_pax;
         }
     }
-# 70 "src/platforms/items.pnml" 2
-# 5 "src/JPstations.pnml" 2
+# 7 "src/JPstations.pnml" 2
 # 1 "src/platforms/overpass.pnml" 1
 spritelayout jps_overpass_stairs_a_x {
       ground {sprite: GROUNDSPRITE_RAIL_X;}
@@ -2939,6 +3132,7 @@ spritelayout jps_overpass_stairs_a_x {
         yextent: 6;
         zextent: 8;
       }
+      childsprite {sprite: DEFAULT(0);}
       childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
@@ -2967,6 +3161,7 @@ spritelayout jps_overpass_stairs_a_y {
     yextent: 16;
     zextent: 8;
   }
+  childsprite {sprite: DEFAULT(1);}
   childsprite {
       sprite: fence(2);
       hide_sprite: LOAD_TEMP(4);
@@ -2996,6 +3191,7 @@ spritelayout jps_overpass_stairs_b_x {
         zextent: 8;
         yoffset: 10;
       }
+      childsprite {sprite: DEFAULT(2);}
       childsprite {
           sprite: fence(1);
           hide_sprite: LOAD_TEMP(4);
@@ -3026,6 +3222,7 @@ spritelayout jps_overpass_stairs_b_y {
         zextent: 8;
         xoffset: 10;
       }
+      childsprite {sprite: DEFAULT(3);}
       childsprite {
           sprite: fence(3);
           hide_sprite: LOAD_TEMP(4);
@@ -3055,6 +3252,7 @@ spritelayout jps_overpass_stairs_aa_x {
         yextent: 6;
         zextent: 8;
       }
+      childsprite {sprite: DEFAULT(0);}
       childsprite {
           sprite: fence(0);
           hide_sprite: LOAD_TEMP(4);
@@ -3083,6 +3281,7 @@ spritelayout jps_overpass_stairs_aa_y {
     yextent: 16;
     zextent: 8;
   }
+  childsprite {sprite: DEFAULT(1);}
   childsprite {
       sprite: fence(2);
       hide_sprite: LOAD_TEMP(4);
@@ -3112,6 +3311,7 @@ spritelayout jps_overpass_stairs_bb_x {
         zextent: 8;
         yoffset: 10;
       }
+      childsprite {sprite: DEFAULT(2);}
       childsprite {
           sprite: fence(1);
           hide_sprite: LOAD_TEMP(4);
@@ -3142,6 +3342,7 @@ spritelayout jps_overpass_stairs_bb_y {
         zextent: 8;
         xoffset: 10;
       }
+      childsprite {sprite: DEFAULT(3);}
       childsprite {
           sprite: fence(3);
           hide_sprite: LOAD_TEMP(4);
@@ -3162,27 +3363,29 @@ spritelayout jps_overpass_stairs_bb_y {
         zoffset: 8;
       }
   }
-# 6 "src/JPstations.pnml" 2
+# 8 "src/JPstations.pnml" 2
 # 1 "src/platforms/overpass_items.pnml" 1
 item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_a) {
     property {
         class: "JPS2";
         name: string(STR_SINGLE_PLAIN);
         classname: string(STR_STATION_NAME);
+        general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
     }
 
     graphics {
       prepare_layout: [
         STORE_TEMP(
             current_year < 1951 ? 0 :
-            current_year < 1985 ? 4 :
-            16,
+            current_year < 1985 ? 12 :
+            24,
             0
         ),
         STORE_TEMP(
             current_year < 1951 ? 2 :
-            current_year < 1985 ? 6 :
-            18,
+            current_year < 1985 ? 14 :
+            26,
             1
         ),
         STORE_TEMP(
@@ -3203,7 +3406,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_a) {
           jps_overpass_stairs_a_x,
           jps_overpass_stairs_a_y
       ];
-
+      default: cargo_pax;
     }
 }
 item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_b) {
@@ -3211,20 +3414,22 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_b) {
         class: "JPS2";
         name: string(STR_SINGLE_PLAIN);
         classname: string(STR_STATION_NAME);
+        general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
     }
 
     graphics {
       prepare_layout: [
         STORE_TEMP(
             current_year < 1951 ? 0 :
-            current_year < 1985 ? 4 :
-            16,
+            current_year < 1985 ? 12 :
+            24,
             0
         ),
         STORE_TEMP(
             current_year < 1951 ? 2 :
-            current_year < 1985 ? 6 :
-            18,
+            current_year < 1985 ? 14 :
+            26,
             1
         ),
         STORE_TEMP(
@@ -3246,7 +3451,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_a_b) {
           jps_overpass_stairs_b_x,
           jps_overpass_stairs_b_y
       ];
-
+      default: cargo_pax;
     }
 }
 item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_a) {
@@ -3254,20 +3459,22 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_a) {
         class: "JPS2";
         name: string(STR_SINGLE_PLAIN);
         classname: string(STR_STATION_NAME);
+        general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
     }
 
     graphics {
       prepare_layout: [
         STORE_TEMP(
             current_year < 1951 ? 0 :
-            current_year < 1985 ? 4 :
-            16,
+            current_year < 1985 ? 12 :
+            24,
             0
         ),
         STORE_TEMP(
             current_year < 1951 ? 2 :
-            current_year < 1985 ? 6 :
-            18,
+            current_year < 1985 ? 14 :
+            26,
             1
         ),
         STORE_TEMP(
@@ -3288,7 +3495,7 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_a) {
           jps_overpass_stairs_aa_x,
           jps_overpass_stairs_aa_y
       ];
-
+      default: cargo_pax;
     }
 }
 item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b) {
@@ -3296,20 +3503,22 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b) {
         class: "JPS2";
         name: string(STR_SINGLE_PLAIN);
         classname: string(STR_STATION_NAME);
+        general_flags: bitmask(STAT_FLAG_DISTRIBUTED_CARGO_BY_AREA);
+        cargo_threshold: 70;
     }
 
     graphics {
       prepare_layout: [
         STORE_TEMP(
             current_year < 1951 ? 0 :
-            current_year < 1985 ? 4 :
-            16,
+            current_year < 1985 ? 12 :
+            24,
             0
         ),
         STORE_TEMP(
             current_year < 1951 ? 2 :
-            current_year < 1985 ? 6 :
-            18,
+            current_year < 1985 ? 14 :
+            26,
             1
         ),
         STORE_TEMP(
@@ -3330,8 +3539,8 @@ item(FEAT_STATIONS, jps_platform_s_overpass_stairs_b_b) {
           jps_overpass_stairs_bb_x,
           jps_overpass_stairs_bb_y
       ];
-
+      default: cargo_pax;
 
     }
 }
-# 6 "src/JPstations.pnml" 2
+# 8 "src/JPstations.pnml" 2

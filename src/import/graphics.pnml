@@ -28,3 +28,14 @@ spriteset(deco_vending, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_vendi
 spriteset(deco_shed, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/deco/deco_shed.png") {tmpl_std(0, 0)}
 
 spriteset(overpass_stairs, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/overpass/overpass_stairs.png") {tmpl_overpass()}
+
+spriteset(cargo_pax_1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(0,0)}
+spriteset(cargo_pax_2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(320,0)}
+spriteset(cargo_pax_3, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(0,139)}
+spriteset(cargo_pax_4, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(320,139)}
+spriteset(cargo_pax_5, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/platform/cargo_pax.png") {tmpl_pax(640,0)}
+
+spritegroup cargo_pax {
+    little: [cargo_pax_1, cargo_pax_2, cargo_pax_3];
+    lots:  [cargo_pax_4, cargo_pax_5];
+}

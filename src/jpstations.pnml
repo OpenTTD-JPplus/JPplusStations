@@ -2,5 +2,7 @@
 #include "import/templates.pnml"
 #include "import/graphics.pnml"
 #include "platforms/items.pnml"
+#include "platforms/single_platforms.pnml"
+#include "platforms/single_platforms_items.pnml"
 #include "platforms/overpass.pnml"
 #include "platforms/overpass_items.pnml"
